@@ -1,7 +1,6 @@
 package com.example.purchaseservice.controller;
 
 import com.example.purchaseservice.model.PurchaseOrder;
-import com.example.purchaseservice.response.ProductResponse;
 import com.example.purchaseservice.service.PurchaseOrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -12,12 +11,11 @@ import java.util.List;
 @RequestMapping("/orders")
 public class PurchaseOrderController {
     private final PurchaseOrderService service;
-    private final PurchaseOrderService purchaseOrderService;
 
-    public PurchaseOrderController(PurchaseOrderService service, PurchaseOrderService purchaseOrderService) {
+    public PurchaseOrderController(PurchaseOrderService service) {
         this.service = service;
-        this.purchaseOrderService = purchaseOrderService;
     }
+
 
     @GetMapping
     public List<PurchaseOrder> getAll(){
@@ -30,9 +28,9 @@ public class PurchaseOrderController {
         return service.create(purchaseOrder);
     }
 
-    @GetMapping("/test-catalog/{productId}")
-    public ProductResponse testCatalogConnection(@PathVariable Long productId){
-        return purchaseOrderService.testCatalogConnection(productId);
+    @GetMapping("/test-cat-service-2/{productId}")
+    public String testCatalogConnection(@PathVariable Long productId){
+        return service.testCatalogConnection(productId);
     }
 
 }
